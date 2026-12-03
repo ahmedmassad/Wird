@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102d27"><meta name="description" content="سبحة إلكترونية وأذكار يومية بتصميم هادئ وسهل الاستخدام">
+<meta name="theme-color" content="#102d27"><meta name="description" content="سبحة إلكترونية وأذكار يومية بتصميم هادئ وسهل الاستخدام"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="وِرد">
 <title>وِرد | السبحة الإلكترونية</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
@@ -47,4 +47,5 @@ $('themeBtn').addEventListener('click',()=>{data.theme=data.theme==='dark'?'ligh
 $('todayDate').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());render();
 })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body></html>
