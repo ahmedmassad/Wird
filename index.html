@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#102d27"><meta name="description" content="سبحة إلكترونية وأذكار يومية بتصميم هادئ وسهل الاستخدام"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="وِرد">
 <title>وِرد | السبحة الإلكترونية</title>
 <style>
@@ -26,6 +26,7 @@ html,body{overflow-x:hidden;overflow-x:clip;width:100%}
 .count-btn{touch-action:manipulation}
 body{min-height:100dvh}
 img,svg{max-width:100%;height:auto}
+html,body{touch-action:pan-x pan-y}
 </style>
 </head>
 <body>
@@ -63,4 +64,9 @@ $('todayDate').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>
+/* منع التكبير بإصبعين (iOS وغيره) */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+</script>
 </body></html>
